@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Firebase verifies that a sign-in request comes from a genuine install of
+	     this app by sending it a silent push. Without this capability there is no
+	     way to deliver that push, and phone sign-in falls back to a reCAPTCHA web
+	     view — which is a poor thing to put in front of someone using an
+	     accessibility app. -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

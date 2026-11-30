@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-account.txt .
+RUN pip install --no-cache-dir -r requirements-account.txt
+COPY account_server.py .
+COPY audio_worker/__init__.py audio_worker/privacy.py audio_worker/lines.py audio_worker/account_bridge.py ./audio_worker/
+USER 65532:65532
+CMD ["python", "account_server.py"]

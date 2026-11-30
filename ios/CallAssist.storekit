@@ -1,0 +1,69 @@
+{
+  "identifier": "B1C0F6A2-CA11-4A55-9F3D-CA11AS515701",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "callassist",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 0,
+    "_locale": "en_IN",
+    "_storefront": "IND",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21451097",
+      "localizations": [],
+      "name": "CallAssist",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "650.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "21451101",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "The AI phone assistant, billed monthly.",
+              "displayName": "Assistant Monthly",
+              "locale": "en_IN"
+            }
+          ],
+          "productID": "com.xcelaudit.callassist.assistant.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Assistant Monthly",
+          "subscriptionGroupID": "21451097",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "6500.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "21451102",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "The AI phone assistant, billed yearly.",
+              "displayName": "Assistant Yearly",
+              "locale": "en_IN"
+            }
+          ],
+          "productID": "com.xcelaudit.callassist.assistant.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Assistant Yearly",
+          "subscriptionGroupID": "21451097",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

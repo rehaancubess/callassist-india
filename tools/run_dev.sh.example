@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#
+# Runs the app against the real PBX.
+#
+# The credentials live here rather than in lib/config/pbx_config.dart so that
+# nothing in the repository is a working SIP login. Copy this to run_dev.sh, which is gitignored, and fill in the password.
+#
+#   ./tools/run_dev.sh --release
+#
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+exec flutter run \
+  --dart-define=PBX_EXTENSION=REPLACE_ME \
+  --dart-define=PBX_PASSWORD=REPLACE_ME \
+  "$@"

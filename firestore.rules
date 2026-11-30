@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// CallCentral keeps three kinds of thing per user: their profile, the calls the
+// assistant made for them, and their contacts. All three are private. A call
+// transcript records what someone said to their doctor or their bank, and a
+// contact list is a map of who someone talks to — neither is data any other
+// account has a reason to read.
+//
+// So there is exactly one rule: you may touch documents under your own uid, and
+// nothing else. No shared collections, no public reads, no "anyone signed in"
+// paths. If a feature ever needs sharing, it gets its own collection and its own
+// considered rule rather than a loosened version of this one.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && !exists(/databases/$(database)/documents/accountDeletions/$(uid));
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && !request.resource.data.keys().hasAny(['retention', 'extension', 'line']);
+      allow update: if isOwner(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['retention', 'extension', 'line']);
+
+      match /devices/{deviceId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['token', 'kind', 'environment', 'updatedAt'])
+          && request.resource.data.token is string
+          && request.resource.data.token.size() < 4096
+          && request.resource.data.kind in ['voip', 'fcm'];
+      }
+
+      // Assistant jobs: what was asked for, and what came of it.
+      match /tasks/{taskId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && !request.resource.data.keys().hasAny(['transcript', 'transcriptCreatedAt', 'transcriptExpiresAt']);
+        allow update: if isOwner(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['transcript', 'transcriptCreatedAt', 'transcriptExpiresAt']);
+      }
+
+      // The people they call.
+      match /contacts/{contactId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      // Who they called and when. Transcripts stay on the phone.
+      match /calls/{callId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && !request.resource.data.keys().hasAny(['transcript']);
+      }
+
+      // Anything added later is denied until it has a rule of its own. A new
+      // feature that forgets to add one fails loudly in development rather
+      // than quietly exposing data in production.
+      match /{other=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Endpoint and public-number inventory is writable only by the backend.
+    // A phone cannot claim inventory or grant itself a paid number.
+    match /pool/{extension} {
+      allow get: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Everything outside a user's own documents.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

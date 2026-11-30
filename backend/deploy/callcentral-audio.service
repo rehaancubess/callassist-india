@@ -1,0 +1,27 @@
+[Unit]
+Description=CallCentral audio worker (Asterisk AudioSocket)
+Documentation=https://github.com/callcentral
+After=network.target
+Wants=asterisk.service
+
+[Service]
+Type=simple
+User=astrisk
+WorkingDirectory=/home/astrisk/callcentral
+# The OpenAI key lives here, mode 0600 — never in this unit file, never in
+# argv where `ps` would show it to every user on the box.
+EnvironmentFile=/home/astrisk/callcentral/.env
+# Typed speech only reaches the person being called while a spy is attached to
+# their leg from the start of the call. Measured on 2026-09-17: the same call
+# failed with this off and worked with it on. Required, not a diagnostic.
+Environment=OBSERVE_FAR_END=1
+Environment=OBSERVE_FAR_END_UNTIL=4102444800
+# -u keeps the log live rather than buffering it for minutes.
+ExecStart=/home/astrisk/callcentral/.venv/bin/python -u /home/astrisk/callcentral/run_worker.py --mode captions --host 127.0.0.1 --port 9092
+Restart=on-failure
+RestartSec=3
+StandardOutput=append:/home/astrisk/callcentral/worker.log
+StandardError=append:/home/astrisk/callcentral/worker.log
+
+[Install]
+WantedBy=multi-user.target

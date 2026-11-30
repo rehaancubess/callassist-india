@@ -1,0 +1,21 @@
+# Answers SSH and sudo password prompts for tools/pbx.sh.
+#
+# The password is read from the PBX_PASS environment variable, never from argv,
+# so it does not appear in the process list. Invoked as:
+#
+#   expect tools/pbx-auth.exp ssh -p 22 user@host "command"
+
+set timeout 120
+set pw $env(PBX_PASS)
+
+eval spawn [lrange $argv 0 end]
+
+expect {
+  -re "(?i)\\\[sudo\\\] password"    { send "$pw\r"; exp_continue }
+  -re "(?i)password:"                { send "$pw\r"; exp_continue }
+  -re "(?i)are you sure.*\\(yes/no"  { send "yes\r"; exp_continue }
+  eof
+}
+
+catch wait result
+exit [lindex $result 3]

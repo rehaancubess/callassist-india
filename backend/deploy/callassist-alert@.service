@@ -1,0 +1,7 @@
+[Unit]
+Description=CallAssist operational failure notification
+[Service]
+Type=oneshot
+User=astrisk
+EnvironmentFile=/home/astrisk/callcentral/.env
+ExecStart=/home/astrisk/callcentral/.venv/bin/python /home/astrisk/callcentral/deploy/alert.py
