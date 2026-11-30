@@ -7,7 +7,6 @@ language.
 Built for **India Runs on Voice** (Scaler × Wispr Flow) — Track 05, Everyday
 access.
 
-App Store: **https://apps.apple.com/in/app/id6808497997** ·
 **callassistindia.com**
 
 ---

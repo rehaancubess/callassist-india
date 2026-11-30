@@ -54,8 +54,7 @@ Signed AAB release build passed including R8 minification. Four purchase/accessi
 
 ## Console links
 
-- [Internal release draft](https://play.google.com/console/u/0/developers/5804486362298642450/app/4973472251026914130/tracks/4701248886247458062/releases/1/prepare)
-- [RevenueCat Android app](https://app.revenuecat.com/projects/20051e88/apps/appfa97acfe9d)
-- [Service account keys](https://console.cloud.google.com/iam-admin/serviceaccounts/details/110548559293543270640/keys?project=callcentral-5526c)
+Play Console, RevenueCat and Google Cloud console links are project-specific
+and are kept out of this repository.
 
 References: [Firebase phone authentication](https://firebase.google.com/docs/auth/android/phone-auth), [RevenueCat Google Play credentials](https://www.revenuecat.com/docs/service-credentials/creating-play-service-credentials).
