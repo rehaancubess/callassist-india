@@ -1,30 +1,83 @@
-# CallCentral
+# CallAssist India
 
-CallCentral lets anyone make a phone call using voice, text, or another
-language. Accessible calling is free; the paid AI assistant helps keep it that way.
+**A phone call you can read and type.** For people who are deaf, hard of
+hearing or non-speaking, and for anyone who lands in India without the
+language.
 
-## Status
+Built for **India Runs on Voice** (Scaler × Wispr Flow) — Track 05, Everyday
+access.
 
-The app includes real SIP calling, Firebase phone authentication and cloud data,
-RevenueCat purchase integration, a Python audio/assistant worker, native incoming
-call integration, and server-backed privacy operations. Production deployment
-and physical-device acceptance testing are still required.
+Demo film: **https://youtu.be/Sza5Tbn4EFw** · App Store:
+**https://apps.apple.com/in/app/id6808497997** · **callassistindia.com**
 
-The current product name is **CallAssist India**. The repository and internal
-service names retain CallCentral for compatibility.
+---
 
-See [release review](docs/release/REVIEW.md) for configuration and acceptance gates,
-[operations](docs/release/OPERATIONS.md) for monitoring and recovery, and
-[store copy](docs/release/STORE-LISTING.md) for prepared submission materials.
-The support/privacy/terms/deletion site is in `review-site/` and has not been
-published. Run `npm ci` and `npm run dev` there for local review.
+## What it does
+
+Voice is the interface on both ends of the call, but neither person has to
+change how they talk.
+
+- **You read what they say.** Live captions, in your language, while the other
+  person speaks theirs.
+- **You type, and they hear a voice.** What you type is spoken down the line in
+  a voice you choose.
+- **Either direction, any pair of languages.** Hindi, Bengali, Marathi, Telugu,
+  Tamil, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Odia, Assamese, Nepali,
+  Sindhi, Sanskrit, English.
+- **An assistant that makes the call for you.** Say what the call is about and
+  it rings the number, has the conversation out loud in the local language, and
+  tells you what was said.
+- **It answers your incoming calls too**, finds out who is calling, and reports
+  back afterwards.
+
+## Why it is a real phone call
+
+India does not permit dialling real phones over the internet. Rather than
+route around that, CallAssist runs on a **licensed telecom line with real
+Indian numbers**.
+
+That is the whole difference. The person on the other end gets an ordinary
+phone call — no app to install, no link to click, no account. A delivery rider
+or a doctor's receptionist never learns they are talking to software.
+
+## Why voice, for India
+
+There are roughly **300 certified Indian Sign Language interpreters** for a
+deaf and hard of hearing population the WHO and others put between **18 and 63
+million**. India has **22 official languages**; the handful of phones that
+caption calls at all do it for the world's biggest ones.
+
+Accessible calling is free, with no paperwork and no proof asked. The paid
+assistant is what keeps it that way.
+
+## How it is built
+
+| Piece | What it is |
+|---|---|
+| `lib/` | Flutter app — calling, captions, typed speech, assistant |
+| `backend/` | Python worker on the PBX: speech, translation, assistant calls |
+| `backend/account-api/` | Cloud Run service that allocates lines and numbers |
+| `review-site/` | Public accessibility, privacy and deletion site |
+| `tools/` | PBX provisioning and deployment |
+
+Asterisk handles SIP; signalling is WSS through Cloudflare, so the sentences
+people type never travel in the clear.
+
+**No Firebase configuration, SIP credentials or PBX address are in this
+repository.** See [SETUP.md](SETUP.md) for what to supply.
 
 ## Run
 
 ```sh
 flutter pub get
-flutter run
+flutter run \
+  --dart-define=PBX_HOST=your.pbx.host \
+  --dart-define=PBX_EXTENSION=your-extension \
+  --dart-define=PBX_PASSWORD=your-password
 ```
+
+Without those the app still runs and shows every screen; it simply cannot
+register with a PBX, and says so.
 
 To exercise purchases, run against RevenueCat's Test Store, which serves its
 own products — no App Store Connect entry, sandbox Apple Account or StoreKit
